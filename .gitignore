@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.sql.gz
+*.dump
+backups/
+logs/
+private/
+.DS_Store

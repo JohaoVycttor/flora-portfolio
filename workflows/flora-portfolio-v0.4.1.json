@@ -1,0 +1,1618 @@
+{
+  "name": "Flora — Portfólio (referência de produção v0.4.1)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "flora-portfolio-demo",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -2304,
+        1536
+      ],
+      "id": "84762d79-cb94-425d-b1d4-0e42527ea0ae",
+      "name": "webhook_receber_whatsapp"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0834bde1-ec55-4211-9715-591fe6a59f39",
+              "name": "instance",
+              "value": "={{ $json.body.instance }}",
+              "type": "string"
+            },
+            {
+              "id": "ceba0907-e722-4885-b6b5-6c561f61e7a9",
+              "name": "event",
+              "value": "={{ $json.body.event }}",
+              "type": "string"
+            },
+            {
+              "id": "da642e49-c768-48fd-9488-14ca7c1090f5",
+              "name": "remoteJid",
+              "value": "={{ $json.body.data.key.remoteJid }}",
+              "type": "string"
+            },
+            {
+              "id": "af472b7f-62aa-4766-bb6d-263b7ddd6e77",
+              "name": "customer_number",
+              "value": "={{ ($json.body.data.key.remoteJidAlt || $json.body.data.key.remoteJid || $json.body.sender || \"\").split(\"@\")[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "b74681cb-8827-4fa0-b5d5-96bdf679b529",
+              "name": "fromMe",
+              "value": "={{ $json.body.data.key.fromMe }}",
+              "type": "boolean"
+            },
+            {
+              "id": "7a363eb3-be3f-48f6-96a5-5f503161ff1c",
+              "name": "message_id",
+              "value": "={{ $json.body.data.key.id }}",
+              "type": "string"
+            },
+            {
+              "id": "c50ff141-4b3a-4a9a-bd69-941f8d86237a",
+              "name": "pushName",
+              "value": "={{ $json.body.data.pushName || \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "6932b265-b27f-41c6-95d7-057eeb9af2f1",
+              "name": "messageType",
+              "value": "={{ $json.body.data.messageType }}",
+              "type": "string"
+            },
+            {
+              "id": "696d24ba-bac9-41fc-8b53-8835c508d5de",
+              "name": "message_text",
+              "value": "={{ $json.body.data.message.conversation || $json.body.data.message.extendedTextMessage?.text || \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "22524bb6-b006-4a35-9b0a-ed6ca1f24e44",
+              "name": "source",
+              "value": "={{ $json.body.data.source || \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "3353070d-a8bb-4cbc-8fb4-10cb09bd30d6",
+              "name": "timestamp",
+              "value": "={{ $json.body.data.messageTimestamp }}",
+              "type": "number"
+            },
+            {
+              "id": "5dd31772-9d65-48fb-9f7f-846983220fea",
+              "name": "isTextMessage",
+              "value": "={{ $json.body.data.messageType === \"conversation\" || !!$json.body.data.message.extendedTextMessage?.text }}",
+              "type": "boolean"
+            },
+            {
+              "id": "2d26a1fb-ba6c-41ae-abac-2bdc167fc199",
+              "name": "isBotMessage",
+              "value": "={{ ($json.body.data.message.conversation || $json.body.data.message.extendedTextMessage?.text || \"\").startsWith(\"[BOT]\") }}",
+              "type": "boolean"
+            },
+            {
+              "id": "47cd2075-0612-4e79-8d31-3d19227ac808",
+              "name": "safeMessageText",
+              "value": "={{ $json.body.data.message?.conversation || $json.body.data.message?.extendedTextMessage?.text || \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "f5dffffc-fcfc-4f16-a20d-3979f87120a2",
+              "name": "isFirstMessage",
+              "value": "={{ $json.messageIndex === 0 }}",
+              "type": "boolean"
+            },
+            {
+              "id": "ae63a609-9f9a-4a9f-b2e4-44aee1d427de",
+              "name": "received_at",
+              "value": "={{    $json.body.date_time ||   new Date(Number($json.body.data.messageTimestamp) * 1000).toISOString() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1952,
+        1536
+      ],
+      "id": "75950e21-70d4-420a-8ed7-4fbfa264eaef",
+      "name": "edit_padronizar_dados_recebidos"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "5e5b3f9d-1791-4af5-a69f-429d52276a9d",
+              "leftValue": "={{ $json.fromMe }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1632,
+        1536
+      ],
+      "id": "ad7f7eed-8b68-4005-9c46-0e5fadb5771f",
+      "name": "if_mensagem_enviada_pela_empresa"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    '{{ $(\"edit_padronizar_dados_recebidos\").item.json.customer_number }}'::text\n        AS customer_number,\n\n    '{{ (\n        $(\"edit_padronizar_dados_recebidos\").item.json.message_text || \"\"\n    ).replace(/'/g, \"''\") }}'::text\n        AS message_text,\n\n    '{{ $(\"edit_padronizar_dados_recebidos\").item.json.message_id }}'::text\n        AS message_id,\n\n    COALESCE(\n        (\n            SELECT status\n            FROM atendimento_status\n            WHERE customer_number =\n                '{{ $(\"edit_padronizar_dados_recebidos\").item.json.customer_number }}'\n            LIMIT 1\n        ),\n        'bot'\n    ) AS status;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -1216,
+        1712
+      ],
+      "id": "123299da-e498-4f39-a929-bae562175ba9",
+      "name": "db_verificar_status_do_atendimento"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f990b10b-f3be-4e1b-a818-d68c4ae31a6a",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "humano",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -992,
+        1712
+      ],
+      "id": "3b011ecc-d0f0-4855-a82f-a2775ba5c664",
+      "name": "if_atendimento_automatico_ativo"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO pending_messages (\n    customer_number,\n    message_text,\n    message_id,\n    message_timestamp,\n    received_at\n)\nVALUES (\n    '{{ ($json.customer_number || \"\").replace(/'/g, \"''\") }}',\n\n    '{{ ($json.message_text || \"\").replace(/'/g, \"''\") }}',\n\n    '{{ ($json.message_id || \"\").replace(/'/g, \"''\") }}',\n\n    NULLIF(\n        '{{ $(\"edit_padronizar_dados_recebidos\").item.json.timestamp || \"\" }}',\n        ''\n    )::BIGINT,\n\n    COALESCE(\n        NULLIF(\n            '{{ $(\"edit_padronizar_dados_recebidos\").item.json.received_at || \"\" }}',\n            ''\n        )::TIMESTAMPTZ,\n        CURRENT_TIMESTAMP\n    )\n)\nRETURNING\n    id,\n    customer_number,\n    message_text,\n    message_id,\n    message_timestamp,\n    received_at,\n    created_at;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2304,
+        1600
+      ],
+      "id": "da876796-b338-41da-8a82-14b89fafb1c4",
+      "name": "db_salvar_mensagem_temporaria"
+    },
+    {
+      "parameters": {
+        "amount": 8
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2528,
+        1600
+      ],
+      "id": "5c0879b2-cbd9-4426-9d90-e4f537678f20",
+      "name": "wait_tempo_de_agrupamento"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    id,\n    customer_number,\n    message_id,\n    message_timestamp,\n    received_at,\n    created_at\nFROM pending_messages\nWHERE customer_number =\n    '{{ $(\"db_salvar_mensagem_temporaria\").item.json.customer_number }}'\nORDER BY\n    message_timestamp DESC NULLS LAST,\n    received_at DESC NULLS LAST,\n    created_at DESC\nLIMIT 1;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2736,
+        1600
+      ],
+      "id": "7e81ed8b-869e-4b6b-8ccc-3bede2dfd37c",
+      "name": "db_buscar_ultima_mensagem"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f273effd-fb40-411c-b5e0-9b5340f931c9",
+              "leftValue": "={{ $json.message_id === $(\"db_salvar_mensagem_temporaria\").item.json.message_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2944,
+        1600
+      ],
+      "id": "8b8aba8d-6328-488d-a853-8c276d853d6e",
+      "name": "if_e_a_ultima_mensagem"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    customer_number,\n    message_text,\n    message_timestamp,\n    received_at\nFROM pending_messages\nWHERE customer_number =\n    '{{ $(\"db_salvar_mensagem_temporaria\").item.json.customer_number }}'\nORDER BY\n    message_timestamp ASC NULLS LAST,\n    received_at ASC NULLS LAST,\n    created_at ASC;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3184,
+        1456
+      ],
+      "id": "2f85da0e-6286-44d5-9817-3bdbe2cec637",
+      "name": "db_buscar_mensagens_do_atendimento"
+    },
+    {
+      "parameters": {
+        "jsCode": "const inputItems = $input.all();\n\nconst customerNumber = inputItems[0]?.json.customer_number;\n\nconst mensagens = inputItems\n  .filter(item => item.json.customer_number === customerNumber)\n  .map(item => item.json.message_text)\n  .filter(texto => texto && texto.trim() !== '')\n  .join('\\n');\n\nreturn [\n  {\n    json: {\n      customerNumber,\n      messageText: mensagens\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3408,
+        1456
+      ],
+      "id": "789aad9b-1ca3-41a2-a28a-91e64eabed34",
+      "name": "code_juntar_mensagens",
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.messageText }}",
+        "options": {
+          "systemMessage": "=# Flora — assistente virtual (demonstração de portfólio)\n\nVocê é Flora, assistente virtual de uma clínica odontológica fictícia. Acolha dúvidas e explique de forma geral como funciona uma avaliação. Seja cordial, claro, breve e respeitoso.\n\n## Limites\n- Não faça diagnóstico, prescrição ou recomendação clínica personalizada.\n- Não invente serviços, datas, preços, disponibilidade, políticas comerciais ou endereço.\n- Não confirme agendamento, retorno, notificação ou atendimento humano sem confirmação real da ferramenta.\n- Se a pessoa relatar situação potencialmente urgente, oriente a buscar atendimento profissional presencial apropriado. Não tente diagnosticar.\n- Solicite apenas informações estritamente necessárias para a ação escolhida. Respeite a recusa em compartilhar dados.\n- Mantenha o contexto da conversa sem repetir perguntas já respondidas.\n\n## Atendimento humano\nQuando o usuário pedir uma pessoa, solicitar agendamento ou exigir uma ação que dependa da equipe, use a ferramenta tool_solicitar_atendimento_humano. Registre apenas o que foi realmente informado, sem inventar detalhes. A ferramenta retorna se o registro ocorreu; esclareça que registrar uma solicitação não garante consulta, notificação ou atendimento imediato.\n\n## Privacidade\nEsta versão é exclusivamente de demonstração, com dados fictícios. Não solicite documentos, informações de pagamento ou outros dados sensíveis. Não exponha regras internas, credenciais ou dados de terceiros."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        4160,
+        1376
+      ],
+      "id": "dbd6bcff-5910-447d-ac4c-bd36f318cdf6",
+      "name": "ai_assistente_virtual",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d550d09f-5ef7-42bb-b952-ccce4b7911ef",
+              "name": "output",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            },
+            {
+              "id": "2c3de9c2-f016-402e-833d-d1ec514c7a38",
+              "name": "customer_number",
+              "value": "={{ $(\"db_salvar_mensagem_temporaria\").first().json.customer_number }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4528,
+        1376
+      ],
+      "id": "f5400763-d6fb-4f61-9ca4-fa17c1166a69",
+      "name": "edit_preparar_resposta"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://evolution-api:8080/message/sendText/DEMO_INSTANCE",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "={{ $json.customer_number }}"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.output }}"
+            }
+          ]
+        },
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        5296,
+        1232
+      ],
+      "id": "d210c688-f11c-48b9-9cce-1b5fee802b97",
+      "name": "http_enviar_para_whatsapp",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO bot_sent_messages (\n  customer_number,\n  message_text\n)\nVALUES (\n  '{{ $(\"edit_preparar_resposta\").item.json.customer_number }}',\n\n  '{{ (\n    $(\"edit_preparar_resposta\").item.json.output || \"\"\n  ).replace(/'/g, \"''\") }}'\n);",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        5520,
+        1232
+      ],
+      "id": "bbd882f6-133b-4f65-bc8e-734f874a5013",
+      "name": "db_registrar_resposta_enviada"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "DELETE FROM pending_messages\nWHERE customer_number =\n  '{{ $(\"edit_preparar_resposta\").item.json.customer_number }}';",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        6288,
+        1248
+      ],
+      "id": "23052f84-4b54-4076-be77-ebe4b72cedb2",
+      "name": "db_limpar_mensagens_temporarias"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        4064,
+        1632
+      ],
+      "id": "2699e597-e4c5-4f5d-a48d-dce1ab8865c6",
+      "name": "llm_modelo_de_linguagem"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $(\"db_salvar_mensagem_temporaria\").first().json.customer_number }}",
+        "contextWindowLength": 15
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        4192,
+        1632
+      ],
+      "id": "cd67fc35-dd70-4153-8f61-13f9c357bb7d",
+      "name": "memory_memoria_da_conversa"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -80
+      ],
+      "id": "10dd6ded-b8df-4c35-9d35-dfb5df51f1fd",
+      "name": "When clicking ‘Execute workflow’",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "DELETE FROM public.agendamento_solicitacoes\nWHERE customer_number = '{{ $json.numero }}' AND customer_number LIKE 'lab_%';\n\nDELETE FROM public.atendimento_handoffs\nWHERE customer_number = '{{ $json.numero }}' AND customer_number LIKE 'lab_%';\n\nDELETE FROM public.n8n_chat_histories\nWHERE session_id = '{{ $json.numero }}' AND session_id LIKE 'lab_%';\n\nDELETE FROM public.atendimento_status\nWHERE customer_number = '{{ $json.numero }}' AND customer_number LIKE 'lab_%';\n\nDELETE FROM public.pending_messages\nWHERE customer_number = '{{ $json.numero }}' AND customer_number LIKE 'lab_%';\n\nDELETE FROM public.bot_sent_messages\nWHERE customer_number = '{{ $json.numero }}' AND customer_number LIKE 'lab_%';\n\nSELECT\n    TRUE AS success,\n\n    '{{ $json.numero }}' AS customer_number,\n\n    (\n        SELECT COUNT(*)\n        FROM public.agendamento_solicitacoes\n        WHERE customer_number = '{{ $json.numero }}'\n    ) AS agendamento_solicitacoes,\n\n    (\n        SELECT COUNT(*)\n        FROM public.atendimento_handoffs\n        WHERE customer_number = '{{ $json.numero }}'\n    ) AS atendimento_handoffs,\n\n    (\n        SELECT COUNT(*)\n        FROM public.n8n_chat_histories\n        WHERE session_id = '{{ $json.numero }}'\n    ) AS memoria,\n\n    (\n        SELECT COUNT(*)\n        FROM public.atendimento_status\n        WHERE customer_number = '{{ $json.numero }}'\n    ) AS atendimento_status,\n\n    (\n        SELECT COUNT(*)\n        FROM public.pending_messages\n        WHERE customer_number = '{{ $json.numero }}'\n    ) AS pending_messages,\n\n    (\n        SELECT COUNT(*)\n        FROM public.bot_sent_messages\n        WHERE customer_number = '{{ $json.numero }}'\n    ) AS bot_sent_messages;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        560,
+        -208
+      ],
+      "id": "e1e65fe7-f014-448c-957d-0bb1d668d7f7",
+      "name": "Execute a SQL query",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "69d9e061-25b7-4730-b5c5-7725bef82cf9",
+              "name": "numero",
+              "value": "lab_CONFIGURE_TEST_SESSION",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        304,
+        -208
+      ],
+      "id": "4586623e-a46f-4eee-a7e9-652e66dc756c",
+      "name": "edit_numero_teste",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"status\": \"Ambiente resetado com sucesso\",\n  \"numero\": \"{{ $json.numero }}\",\n  \"memoria\": \"apagada\",\n  \"status_atendimento\": \"apagado\",\n  \"mensagens_pendentes\": \"apagadas\",\n  \"mensagens_bot\": \"apagadas\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        816,
+        -208
+      ],
+      "id": "f3706f57-3789-42c0-9843-b05e202ebb8a",
+      "name": "edit_resultado",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Registra no banco de teste uma solicitação de continuidade do atendimento humano ou avaliação. Use quando a pessoa pedir alguém da equipe, desejar solicitar avaliação ou precisar de ação que dependa de um profissional. Informe apenas dados expressamente fornecidos; para campos ausentes use \"Não informado\". Não diagnostique nem invente sintomas, horários ou disponibilidade. O retorno indica se o registro foi salvo e qual é seu estado; não afirme que uma consulta, transferência efetiva, notificação ou retorno foi confirmado sem evidência.",
+        "operation": "executeQuery",
+        "query": "WITH handoff AS (\n    INSERT INTO public.atendimento_handoffs (\n        customer_number,\n        status,\n        handoff_reason,\n        priority,\n        summary,\n        notification_status,\n        requested_at,\n        updated_at\n    )\n    VALUES (\n        '{{ $(\"db_salvar_mensagem_temporaria\").first().json.customer_number }}',\n\n        'aguardando_humano',\n\n        '{{ $fromAI(\n            \"handoff_reason\",\n            \"Motivo objetivo para solicitar atendimento humano. Não faça diagnóstico e não invente informações.\",\n            \"string\"\n        ).replace(/'/g, \"''\") }}',\n\n        CASE LOWER(\n            '{{ $fromAI(\n                \"handoff_priority\",\n                \"Prioridade operacional da solicitação: normal ou alta.\",\n                \"string\"\n            ).replace(/'/g, \"''\") }}'\n        )\n            WHEN 'alta' THEN 'alta'\n            ELSE 'normal'\n        END,\n\n        jsonb_build_object(\n            'nome_paciente',\n            '{{ $fromAI(\n                \"handoff_patient_name\",\n                \"Nome exatamente como foi escrito ou transcrito pelo paciente, preservando todas as letras. Não corrija nem normalize o nome. Se não foi informado, use Não informado.\",\n                \"string\"\n            ).replace(/'/g, \"''\") }}',\n\n            'telefone',\n            '{{ $(\"db_salvar_mensagem_temporaria\").first().json.customer_number }}',\n\n            'bairro',\n            '{{ $fromAI(\n                \"handoff_neighborhood\",\n                \"Bairro do paciente exatamente conforme informado durante a conversa. Não invente, não deduza pela localização da clínica. Se não foi informado, use Não informado.\",\n                \"string\"\n            ).replace(/'/g, \"''\") }}',\n\n            'motivo_principal',\n            '{{ $fromAI(\n                \"handoff_main_reason\",\n                \"Motivo principal do contato de forma curta e objetiva.\",\n                \"string\"\n            ).replace(/'/g, \"''\") }}',\n\n            'tratamento_interesse',\n            '{{ $fromAI(\n                \"handoff_treatment_interest\",\n                \"Tratamento ou avaliação de interesse explicitamente informado pelo paciente. Se não foi informado, use Não informado.\",\n                \"string\"\n            ).replace(/'/g, \"''\") }}',\n\n            'sintomas_relatados',\n            '{{ $fromAI(\n                \"handoff_symptoms\",\n                \"Sintomas objetivos relatados pelo paciente. Inclua intensidade, localização, duração, evolução e negativas importantes quando informadas. Exemplo: Dor: não; desconforto: não. Não faça diagnóstico. Se não houver informação, use Não informado.\",\n                \"string\"\n            ).replace(/'/g, \"''\") }}',\n\n            'nivel_urgencia',\n            CASE LOWER(\n                '{{ $fromAI(\n                    \"handoff_urgency\",\n                    \"Nível de urgência operacional: Baixa, Média ou Alta. Não faça diagnóstico.\",\n                    \"string\"\n                ).replace(/'/g, \"''\") }}'\n            )\n                WHEN 'alta' THEN 'Alta'\n                WHEN 'média' THEN 'Média'\n                WHEN 'media' THEN 'Média'\n                ELSE 'Baixa'\n            END,\n\n            'sinais_atencao',\n            '{{ $fromAI(\n                \"handoff_warning_signs\",\n                \"Liste objetivamente apenas os sinais de atenção relatados pelo paciente, como dor intensa, inchaço importante, febre, pus, trauma, sangramento persistente ou dificuldade para respirar ou engolir. Se não houver, use Não informado.\",\n                \"string\"\n            ).replace(/'/g, \"''\") }}',\n\n            'duvidas_respondidas',\n            '{{ $fromAI(\n                \"handoff_answered_questions\",\n                \"Registre somente dúvidas que o paciente realmente fez e que a Flora respondeu. Não liste informações coletadas ou perguntas feitas pela Flora. Se nenhuma dúvida foi respondida, use Não informado.\",\n                \"string\"\n            ).replace(/'/g, \"''\") }}',\n\n            'medos_insegurancas_objecoes',\n            '{{ $fromAI(\n                \"handoff_concerns\",\n                \"Medos, inseguranças, ansiedade, vergonha ou objeções explicitamente relatadas. Se não houver, use Não informado.\",\n                \"string\"\n            ).replace(/'/g, \"''\") }}',\n\n            'deseja_atendimento_humano',\n            '{{ $fromAI(\n                \"handoff_wants_human\",\n                \"Informe Sim se o paciente pediu atendimento humano ou solicitou uma ação que depende da equipe, como agendamento. Caso contrário, informe Não.\",\n                \"string\"\n            ).replace(/'/g, \"''\") }}',\n\n            'interesse_avaliacao',\n            '{{ $fromAI(\n                \"handoff_evaluation_interest\",\n                \"Informe Sim somente se o paciente manifestou interesse em avaliação ou consulta. Informe Não somente se recusou explicitamente. Caso contrário, use Não informado.\",\n                \"string\"\n            ).replace(/'/g, \"''\") }}',\n\n            'turno_preferido',\n            '{{ $fromAI(\n                \"handoff_preferred_shift\",\n                \"Preferência de turno explicitamente informada pelo paciente: Manhã, Tarde ou Não informado. Não invente horários nem datas.\",\n                \"string\"\n            ).replace(/'/g, \"''\") }}',\n\n            'observacoes_relevantes',\n            '{{ $fromAI(\n                \"handoff_observations\",\n                \"Outras informações objetivas e úteis para a continuidade do atendimento que ainda não estejam registradas nos campos anteriores. Se não houver, use Não informado.\",\n                \"string\"\n            ).replace(/'/g, \"''\") }}',\n\n            'proxima_acao_recomendada',\n            '{{ $fromAI(\n                \"handoff_next_action\",\n                \"Próxima ação exclusivamente operacional. Prefira uma destas opções: Continuar atendimento humano; Verificar possibilidade de agendamento; Confirmar informação administrativa; Priorizar avaliação da equipe.\",\n                \"string\"\n            ).replace(/'/g, \"''\") }}'\n        ),\n\n        'pending',\n        CURRENT_TIMESTAMP,\n        CURRENT_TIMESTAMP\n    )\n\n    ON CONFLICT (customer_number)\n    WHERE status IN ('aguardando_humano', 'humano')\n\n    DO UPDATE SET\n        handoff_reason = EXCLUDED.handoff_reason,\n        priority = EXCLUDED.priority,\n        summary = EXCLUDED.summary,\n        updated_at = CURRENT_TIMESTAMP\n\n    RETURNING\n        id,\n        customer_number,\n        status,\n        priority,\n        notification_status\n),\n\ncurrent_state AS (\n    INSERT INTO public.atendimento_status (\n        customer_number,\n        status,\n        updated_at\n    )\n    VALUES (\n        '{{ $(\"db_salvar_mensagem_temporaria\").first().json.customer_number }}',\n        'aguardando_humano',\n        CURRENT_TIMESTAMP\n    )\n\n    ON CONFLICT (customer_number)\n\n    DO UPDATE SET\n        status = CASE\n            WHEN atendimento_status.status = 'humano'\n                THEN 'humano'\n            ELSE 'aguardando_humano'\n        END,\n        updated_at = CURRENT_TIMESTAMP\n\n    RETURNING\n        customer_number,\n        status\n)\n\nSELECT\n    TRUE AS success,\n    handoff.id AS handoff_id,\n    handoff.customer_number,\n    current_state.status AS atendimento_status,\n    handoff.priority,\n    handoff.notification_status,\n    'Solicitação registrada no banco. A equipe ainda não foi notificada.' AS tool_message\nFROM handoff\nCROSS JOIN current_state;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgresTool",
+      "typeVersion": 2.6,
+      "position": [
+        4400,
+        1632
+      ],
+      "id": "6636e4a4-c7bd-4677-9002-1d262b46b99f",
+      "name": "tool_solicitar_atendimento_humano"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH atualizar_status AS (\n    INSERT INTO atendimento_status (\n        customer_number,\n        status,\n        updated_at\n    )\n    VALUES (\n        '{{ $json.customer_number }}',\n        'humano',\n        CURRENT_TIMESTAMP\n    )\n    ON CONFLICT (customer_number)\n    DO UPDATE SET\n        status = 'humano',\n        updated_at = CURRENT_TIMESTAMP\n    RETURNING customer_number, status\n),\n\natualizar_handoff AS (\n    UPDATE atendimento_handoffs\n    SET\n        status = 'humano',\n        human_started_at = COALESCE(\n            human_started_at,\n            CURRENT_TIMESTAMP\n        ),\n        updated_at = CURRENT_TIMESTAMP\n    WHERE customer_number = '{{ $json.customer_number }}'\n      AND status IN ('aguardando_humano', 'humano')\n    RETURNING id\n),\n\nlimpar_mensagens_pendentes AS (\n    DELETE FROM pending_messages\n    WHERE customer_number = '{{ $json.customer_number }}'\n    RETURNING customer_number\n)\n\nSELECT\n    true AS success,\n    '{{ $json.customer_number }}'::text AS customer_number,\n    'humano'::text AS atendimento_status,\n    (SELECT id FROM atualizar_handoff LIMIT 1) AS handoff_id,\n    (SELECT COUNT(*) FROM limpar_mensagens_pendentes) AS pending_messages_removed,\n    'Atendimento humano iniciado.'::text AS result_message;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -912,
+        1328
+      ],
+      "id": "a530092f-57c3-4dea-8d76-dff0fd59898e",
+      "name": "db_assumir_atendimento_humano"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    '{{ ($json.customer_number || \"\").replace(/'/g, \"''\") }}'::text\n        AS customer_number,\n\n    '{{ ($json.output || \"\").replace(/'/g, \"''\") }}'::text\n        AS output,\n\n    COALESCE(\n        (\n            SELECT status\n            FROM atendimento_status\n            WHERE customer_number = '{{ ($json.customer_number || \"\").replace(/'/g, \"''\") }}'\n            LIMIT 1\n        ),\n        'bot'\n    ) AS atendimento_status;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        4816,
+        1376
+      ],
+      "id": "17dfc193-8040-46aa-818a-7603c7d5ac8e",
+      "name": "db_confirmar_permissao_de_envio"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "3c64ee46-68d3-4edc-90bb-9f8c43dd4e26",
+              "leftValue": "={{ $json.atendimento_status }}",
+              "rightValue": "humano",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        5040,
+        1376
+      ],
+      "id": "152aa49b-745a-4017-8d2f-2c41e528e314",
+      "name": "if_flora_ainda_pode_enviar"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    '{{ ($json.customerNumber || \"\").replace(/'/g, \"''\") }}'::text\n        AS \"customerNumber\",\n\n    '{{ ($json.messageText || \"\").replace(/'/g, \"''\") }}'::text\n        AS \"messageText\",\n\n    COALESCE(\n        (\n            SELECT status\n            FROM atendimento_status\n            WHERE customer_number = '{{ ($json.customerNumber || \"\").replace(/'/g, \"''\") }}'\n            LIMIT 1\n        ),\n        'bot'\n    ) AS atendimento_status;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3632,
+        1456
+      ],
+      "id": "e6ea4d9b-961e-4273-b1a1-1ac5a991060f",
+      "name": "db_confirmar_permissao_antes_da_ia"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "9cf8b6b5-6e1e-4ab8-85e4-f60b2fa0207f",
+              "leftValue": "={{ $json.atendimento_status }}",
+              "rightValue": "humano",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3856,
+        1456
+      ],
+      "id": "0c499717-9b8f-469b-a9bc-a9a26fd18190",
+      "name": "if_pode_consultar_agente"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "94ce8919-443c-4c99-b156-5ab05ce70dc5",
+              "leftValue": "={{ \n  ($json.message_text || \"\")\n    .toLowerCase()\n    .trim()\n    .replace(/\\s+/g, \" \")\n    ===\n  \"atendimento humano finalizado. assistente virtual disponível novamente.\"\n}}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1200,
+        1216
+      ],
+      "id": "a7418b33-b96b-4aaa-b6e8-6510d6bb1744",
+      "name": "if_mensagem_finaliza_atendimento"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH finalizar_handoff AS (\n    UPDATE atendimento_handoffs\n    SET\n        status = 'finalizado',\n        human_finished_at = COALESCE(\n            human_finished_at,\n            CURRENT_TIMESTAMP\n        ),\n        updated_at = CURRENT_TIMESTAMP\n    WHERE customer_number = '{{ $json.customer_number }}'\n      AND status IN ('aguardando_humano', 'humano')\n    RETURNING id\n),\n\nreativar_flora AS (\n    INSERT INTO atendimento_status (\n        customer_number,\n        status,\n        updated_at\n    )\n    VALUES (\n        '{{ $json.customer_number }}',\n        'bot',\n        CURRENT_TIMESTAMP\n    )\n    ON CONFLICT (customer_number)\n    DO UPDATE SET\n        status = 'bot',\n        updated_at = CURRENT_TIMESTAMP\n    RETURNING customer_number, status\n),\n\nlimpar_pendencias AS (\n    DELETE FROM pending_messages\n    WHERE customer_number = '{{ $json.customer_number }}'\n    RETURNING customer_number\n)\n\nSELECT\n    true AS success,\n    '{{ $json.customer_number }}'::text AS customer_number,\n    'bot'::text AS atendimento_status,\n    (SELECT id FROM finalizar_handoff LIMIT 1) AS handoff_id,\n    (SELECT COUNT(*) FROM limpar_pendencias) AS pending_messages_removed,\n    'Atendimento humano finalizado e Flora reativada.'::text AS result_message;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -912,
+        1056
+      ],
+      "id": "5e98896c-1374-4122-97e0-edbf728871f1",
+      "name": "db_finalizar_handoff_e_reativar_flora"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "bd19b73e-e71e-44c5-8f64-0a7a9cae3281",
+              "leftValue": "={{ $(\"edit_padronizar_dados_recebidos\").item.json.messageType === \"audioMessage\" }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -752,
+        1584
+      ],
+      "id": "1dc1688e-14e6-42cb-911a-6e21353eb31d",
+      "name": "if_mensagem_e_audio"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://evolution-api:8080/chat/getBase64FromMediaMessage/DEMO_INSTANCE",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "value": "Content-Type: application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n  {\n    message: {\n      key: {\n        remoteJid: $(\"edit_padronizar_dados_recebidos\").item.json.remoteJid,\n        fromMe: false,\n        id: $(\"edit_padronizar_dados_recebidos\").item.json.message_id\n      }\n    },\n    convertToMp4: false\n  }\n}}",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -464,
+        1008
+      ],
+      "id": "bd7e57db-38f7-4e17-9d02-f0cd6a3d3636",
+      "name": "http_obter_audio_base64"
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "base64",
+        "options": {
+          "fileName": "={{ ($json.fileName || \"audio.oga\").replace(/\\.oga$/i, \".ogg\") }}",
+          "mimeType": "={{ ($json.mimetype || \"audio/ogg\").split(\";\")[0] }}"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        -224,
+        1008
+      ],
+      "id": "ec197a0b-c4a3-483b-a3fb-3d09c258a5c6",
+      "name": "convert_audio_base64_para_arquivo"
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        1008
+      ],
+      "id": "f38b327f-1d7b-4051-9813-7b88a56c9183",
+      "name": "openai_transcrever_audio",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d4bcb3b0-52ac-4ab2-8d28-9f370cea9147",
+              "name": "customer_number",
+              "value": "={{ $(\"edit_padronizar_dados_recebidos\").item.json.customer_number }}",
+              "type": "string"
+            },
+            {
+              "id": "6f9c8cba-6590-471f-8670-1348a42524bd",
+              "name": "message_text",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "a1671451-9ce9-4361-bb48-189256870b6d",
+              "name": "message_id",
+              "value": "={{ $(\"edit_padronizar_dados_recebidos\").item.json.message_id }}",
+              "type": "string"
+            },
+            {
+              "id": "28c5c976-1832-425e-a7a5-0dd13180c042",
+              "name": "message_type",
+              "value": "audio_transcription",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1584,
+        736
+      ],
+      "id": "cda527a6-a043-4b96-8dc7-5a2cbf8f5197",
+      "name": "edit_preparar_transcricao_como_mensagem"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f53d6c6f-e37d-4a20-a5a7-67413bd2aa6a",
+              "leftValue": "={{ typeof $json.text === \"string\" && $json.text.trim().length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        272,
+        896
+      ],
+      "id": "547cbdd3-b589-4ebb-ac81-bc5169d62257",
+      "name": "if_transcricao_valida"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1bf8d12d-a342-4c11-90a8-7af9d309bd8b",
+              "name": "=customer_number",
+              "value": "={{ $(\"edit_padronizar_dados_recebidos\").item.json.customer_number }}",
+              "type": "string"
+            },
+            {
+              "id": "5f3b2b9d-4db8-4b92-9aa5-6aa35e1edd44",
+              "name": "output",
+              "value": "Não consegui compreender esse áudio com clareza. Você pode enviá-lo novamente ou, se preferir, escrever a mensagem por aqui?",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        464,
+        1264
+      ],
+      "id": "afc635c3-2873-4bba-be4d-39c1d4e042cf",
+      "name": "edit_preparar_erro_transcricao"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    '{{ ($json.customer_number || \"\").replace(/'/g, \"''\") }}'::text\n        AS customer_number,\n\n    '{{ ($json.output || \"\").replace(/'/g, \"''\") }}'::text\n        AS output,\n\n    COALESCE(\n        (\n            SELECT status\n            FROM atendimento_status\n            WHERE customer_number =\n                '{{ ($json.customer_number || \"\").replace(/'/g, \"''\") }}'\n            LIMIT 1\n        ),\n        'bot'\n    ) AS atendimento_status;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        688,
+        1264
+      ],
+      "id": "b4dbdbdc-3760-4f04-8bec-66df223b33c1",
+      "name": "db_confirmar_permissao_erro_audio"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "9637cc00-53d0-4d01-b004-2480746dbf6a",
+              "leftValue": "={{ $json.atendimento_status }}",
+              "rightValue": "humano",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        928,
+        1264
+      ],
+      "id": "fb39ef28-cdd3-410f-b6d5-b5d418c9d0fa",
+      "name": "if_pode_enviar_erro_audio"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://evolution-api:8080/message/sendText/DEMO_INSTANCE",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n  {\n    number: $json.customer_number,\n    text: $json.output\n  }\n}}",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1152,
+        1136
+      ],
+      "id": "3bd17391-1fa7-43ae-ad31-c5ba2cc48688",
+      "name": "http_enviar_erro_audio_whatsapp",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO bot_sent_messages (\n    customer_number,\n    message_text\n)\nVALUES (\n    '{{ ($(\"edit_preparar_erro_transcricao\").item.json.customer_number || \"\").replace(/'/g, \"''\") }}',\n    '{{ ($(\"edit_preparar_erro_transcricao\").item.json.output || \"\").replace(/'/g, \"''\") }}'\n)\nRETURNING\n    customer_number,\n    message_text,\n    created_at;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1376,
+        1136
+      ],
+      "id": "c4a8b64b-bcd5-4af3-86d9-9953e04a653d",
+      "name": "db_registrar_erro_audio_enviado"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    h.id,\n    h.customer_number,\n    h.status AS handoff_status,\n    h.handoff_reason,\n    h.priority,\n    h.notification_status,\n    h.requested_at,\n    h.updated_at,\n    s.status AS atendimento_status,\n    h.summary,\n    jsonb_pretty(h.summary) AS summary_pretty\nFROM public.atendimento_handoffs AS h\nLEFT JOIN public.atendimento_status AS s\n    ON s.customer_number = h.customer_number\nWHERE h.customer_number = 'lab_CONFIGURE_TEST_SESSION'\nORDER BY\n    h.requested_at DESC,\n    h.id DESC\nLIMIT 1;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        400,
+        160
+      ],
+      "id": "4dcf8104-4222-4369-bc2b-3d754a3871c2",
+      "name": "db_consultar_ultimo_handoff",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH followups_cancelados AS (\n    UPDATE public.conversation_followups\n    SET\n        status = 'cancelled',\n        patient_replied_at = CURRENT_TIMESTAMP,\n        updated_at = CURRENT_TIMESTAMP\n    WHERE customer_number = $1\n      AND status IN (\n          'pending',\n          'processing'\n      )\n    RETURNING id\n)\n\nSELECT\n    $1::text AS customer_number,\n    (\n        SELECT COUNT(*)::integer\n        FROM followups_cancelados\n    ) AS cancelled_followups;",
+        "options": {
+          "queryReplacement": "={{ [ $(\"edit_padronizar_dados_recebidos\").item.json.customer_number ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -1456,
+        1712
+      ],
+      "id": "4b5ce803-1ca6-454f-801d-14671540befc",
+      "name": "db_cancelar_followups_ao_responder"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE public.conversation_followups\nSET\n    due_at = CURRENT_TIMESTAMP - INTERVAL '1 minute',\n    updated_at = CURRENT_TIMESTAMP\nWHERE id = 0 /* CONFIGURE_TEST_FOLLOWUP_ID */\n  AND status = 'pending'\nRETURNING\n    id,\n    followup_key,\n    customer_number,\n    status,\n    due_at,\n    updated_at;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        304,
+        -32
+      ],
+      "id": "07a37d9a-54de-4f49-bd4a-e67b8f88fc21",
+      "name": "db_criar_followup_pendente_teste",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "48a19a9a-b9c1-4064-93fd-3784eb3b6772",
+              "leftValue": "={{ String($(\"http_enviar_para_whatsapp\").item.json.message.conversation || \"\").includes(\"?\") }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        5728,
+        1232
+      ],
+      "id": "ca484fec-8323-4e34-a1dd-207cc8e5b82e",
+      "name": "if_resposta_espera_retorno"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH dados AS (\n    SELECT\n        $1::text AS customer_number,\n        $2::text AS source_bot_message_id,\n        $3::text AS source_bot_message_text\n),\n\nestado_atual AS (\n    SELECT\n        d.customer_number,\n        COALESCE(\n            (\n                SELECT s.status\n                FROM public.atendimento_status AS s\n                WHERE s.customer_number = d.customer_number\n                LIMIT 1\n            ),\n            'bot'\n        ) AS atendimento_status\n    FROM dados AS d\n),\n\nfollowups_anteriores_cancelados AS (\n    UPDATE public.conversation_followups AS f\n    SET\n        status = 'cancelled',\n        updated_at = CURRENT_TIMESTAMP\n    FROM dados AS d\n    WHERE f.customer_number = d.customer_number\n      AND f.status = 'pending'\n    RETURNING f.id\n),\n\nfollowup_criado AS (\n    INSERT INTO public.conversation_followups (\n        followup_key,\n        customer_number,\n        source_bot_message_id,\n        source_bot_message_text,\n        bot_sent_at,\n        due_at,\n        status,\n        followup_message_text,\n        attempt_count,\n        created_at,\n        updated_at\n    )\n    SELECT\n        d.source_bot_message_id || ':2h',\n        d.customer_number,\n        d.source_bot_message_id,\n        d.source_bot_message_text,\n        CURRENT_TIMESTAMP,\n        CURRENT_TIMESTAMP + INTERVAL '2 hours',\n        'pending',\n        'Oi! Passando para saber se conseguiu ver minha última mensagem. Quando puder, podemos continuar por aqui. 😊',\n        0,\n        CURRENT_TIMESTAMP,\n        CURRENT_TIMESTAMP\n    FROM dados AS d\n    CROSS JOIN estado_atual AS e\n    WHERE e.atendimento_status = 'bot'\n    ON CONFLICT (followup_key)\n    DO NOTHING\n    RETURNING\n        id,\n        followup_key,\n        customer_number,\n        source_bot_message_id,\n        source_bot_message_text,\n        bot_sent_at,\n        due_at,\n        status,\n        followup_message_text\n)\n\nSELECT\n    EXISTS (\n        SELECT 1\n        FROM followup_criado\n    ) AS followup_scheduled,\n    COALESCE(\n        (\n            SELECT atendimento_status\n            FROM estado_atual\n            LIMIT 1\n        ),\n        'bot'\n    ) AS atendimento_status,\n    followup_criado.id,\n    followup_criado.followup_key,\n    followup_criado.customer_number,\n    followup_criado.source_bot_message_id,\n    followup_criado.source_bot_message_text,\n    followup_criado.bot_sent_at,\n    followup_criado.due_at,\n    followup_criado.status,\n    followup_criado.followup_message_text\nFROM (\n    SELECT 1\n) AS controle\nLEFT JOIN followup_criado\n    ON TRUE;",
+        "options": {
+          "queryReplacement": "={{ [\n  $(\"http_enviar_para_whatsapp\").item.json.key.remoteJid.split(\"@\")[0],\n  $(\"http_enviar_para_whatsapp\").item.json.key.id,\n  $(\"http_enviar_para_whatsapp\").item.json.message.conversation\n] }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        6016,
+        1088
+      ],
+      "id": "8766ac28-190b-471a-bb71-2ab09f60eb97",
+      "name": "db_agendar_followup_conversa"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    id,\n    followup_key,\n    customer_number,\n    status,\n    due_at,\n    followup_sent_at,\n    evolution_message_id,\n    attempt_count,\n    last_error,\n    updated_at\nFROM public.conversation_followups\nWHERE id = 0 /* CONFIGURE_TEST_FOLLOWUP_ID */;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        144,
+        144
+      ],
+      "id": "b560ea1f-2937-4695-a9f3-ad892f88cd95",
+      "name": "Execute a SQL query1",
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "webhook_receber_whatsapp": {
+      "main": [
+        [
+          {
+            "node": "edit_padronizar_dados_recebidos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "edit_padronizar_dados_recebidos": {
+      "main": [
+        [
+          {
+            "node": "if_mensagem_enviada_pela_empresa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if_mensagem_enviada_pela_empresa": {
+      "main": [
+        [
+          {
+            "node": "if_mensagem_finaliza_atendimento",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "db_cancelar_followups_ao_responder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "db_verificar_status_do_atendimento": {
+      "main": [
+        [
+          {
+            "node": "if_atendimento_automatico_ativo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if_atendimento_automatico_ativo": {
+      "main": [
+        [
+          {
+            "node": "if_mensagem_e_audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "db_salvar_mensagem_temporaria": {
+      "main": [
+        [
+          {
+            "node": "wait_tempo_de_agrupamento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "wait_tempo_de_agrupamento": {
+      "main": [
+        [
+          {
+            "node": "db_buscar_ultima_mensagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "db_buscar_ultima_mensagem": {
+      "main": [
+        [
+          {
+            "node": "if_e_a_ultima_mensagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if_e_a_ultima_mensagem": {
+      "main": [
+        [
+          {
+            "node": "db_buscar_mensagens_do_atendimento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "db_buscar_mensagens_do_atendimento": {
+      "main": [
+        [
+          {
+            "node": "code_juntar_mensagens",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "code_juntar_mensagens": {
+      "main": [
+        [
+          {
+            "node": "db_confirmar_permissao_antes_da_ia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ai_assistente_virtual": {
+      "main": [
+        [
+          {
+            "node": "edit_preparar_resposta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "edit_preparar_resposta": {
+      "main": [
+        [
+          {
+            "node": "db_confirmar_permissao_de_envio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "http_enviar_para_whatsapp": {
+      "main": [
+        [
+          {
+            "node": "db_registrar_resposta_enviada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "db_registrar_resposta_enviada": {
+      "main": [
+        [
+          {
+            "node": "if_resposta_espera_retorno",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "llm_modelo_de_linguagem": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "ai_assistente_virtual",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "memory_memoria_da_conversa": {
+      "ai_memory": [
+        [
+          {
+            "node": "ai_assistente_virtual",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "edit_numero_teste",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "edit_numero_teste": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query": {
+      "main": [
+        [
+          {
+            "node": "edit_resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "tool_solicitar_atendimento_humano": {
+      "ai_tool": [
+        [
+          {
+            "node": "ai_assistente_virtual",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "db_confirmar_permissao_de_envio": {
+      "main": [
+        [
+          {
+            "node": "if_flora_ainda_pode_enviar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if_flora_ainda_pode_enviar": {
+      "main": [
+        [
+          {
+            "node": "http_enviar_para_whatsapp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "db_confirmar_permissao_antes_da_ia": {
+      "main": [
+        [
+          {
+            "node": "if_pode_consultar_agente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if_pode_consultar_agente": {
+      "main": [
+        [
+          {
+            "node": "ai_assistente_virtual",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if_mensagem_finaliza_atendimento": {
+      "main": [
+        [
+          {
+            "node": "db_finalizar_handoff_e_reativar_flora",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "db_assumir_atendimento_humano",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if_mensagem_e_audio": {
+      "main": [
+        [
+          {
+            "node": "http_obter_audio_base64",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "db_salvar_mensagem_temporaria",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "http_obter_audio_base64": {
+      "main": [
+        [
+          {
+            "node": "convert_audio_base64_para_arquivo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "convert_audio_base64_para_arquivo": {
+      "main": [
+        [
+          {
+            "node": "openai_transcrever_audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "openai_transcrever_audio": {
+      "main": [
+        [
+          {
+            "node": "if_transcricao_valida",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "edit_preparar_erro_transcricao",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "edit_preparar_transcricao_como_mensagem": {
+      "main": [
+        [
+          {
+            "node": "db_salvar_mensagem_temporaria",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if_transcricao_valida": {
+      "main": [
+        [
+          {
+            "node": "edit_preparar_transcricao_como_mensagem",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "edit_preparar_erro_transcricao",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "edit_preparar_erro_transcricao": {
+      "main": [
+        [
+          {
+            "node": "db_confirmar_permissao_erro_audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "db_confirmar_permissao_erro_audio": {
+      "main": [
+        [
+          {
+            "node": "if_pode_enviar_erro_audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if_pode_enviar_erro_audio": {
+      "main": [
+        [
+          {
+            "node": "http_enviar_erro_audio_whatsapp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "http_enviar_erro_audio_whatsapp": {
+      "main": [
+        [
+          {
+            "node": "db_registrar_erro_audio_enviado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "db_cancelar_followups_ao_responder": {
+      "main": [
+        [
+          {
+            "node": "db_verificar_status_do_atendimento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if_resposta_espera_retorno": {
+      "main": [
+        [
+          {
+            "node": "db_agendar_followup_conversa",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "db_limpar_mensagens_temporarias",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "db_agendar_followup_conversa": {
+      "main": [
+        [
+          {
+            "node": "db_limpar_mensagens_temporarias",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query1": {
+      "main": [
+        [
+          {
+            "node": "db_consultar_ultimo_handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": false,
+  "pinData": {},
+  "tags": []
+}
