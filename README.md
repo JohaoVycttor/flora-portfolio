@@ -57,7 +57,11 @@ A versão não contém tabelas com dados de pacientes, registros de conversa, in
 
 n8n · OpenAI API · Evolution API · PostgreSQL · Docker Compose · Redis.
 
+## Demonstração em vídeo
 
+[**Assistir ao vídeo de 1min04s**](demo/Flora_Demonstracao_Johao_Vycttor.mp4) · apresentação visual e legendada, sem narração, com a arquitetura, as respostas reais da sessão fictícia e a confirmação do registro da solicitação no laboratório.
+
+O vídeo é uma reconstituição do teste real, não uma gravação de atendimento a um paciente. Os prints abaixo mostram o workflow executado no n8n.
 
 ## Evidências de execução no laboratório
 
