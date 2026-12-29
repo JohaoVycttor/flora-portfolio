@@ -57,3 +57,15 @@ A versão não contém tabelas com dados de pacientes, registros de conversa, in
 
 n8n · OpenAI API · Evolution API · PostgreSQL · Docker Compose · Redis.
 
+
+
+## Evidências de execução no laboratório
+
+Teste real no n8n v0.4.5, em 29/12/2026, com uma paciente fictícia solicitando atendimento humano. A execução foi registrada como bem-sucedida em 7,429 s. Nenhum dado real de pacientes ou credencial é exibido.
+
+<img width="1200" height="716" alt="clipboard" src="https://github.com/user-attachments/assets/e6bf2344-2bc3-413f-a7a5-514d3c931d6d" />
+
+
+**Detalhe da execução: agente, ferramentas e conferência do registro.**
+
+<img width="1200" height="716" alt="clipboard" src="https://github.com/user-attachments/assets/2c9041f4-f095-4f55-91b8-e142834b2c81" />
